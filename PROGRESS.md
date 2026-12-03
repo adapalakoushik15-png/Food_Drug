@@ -62,3 +62,4 @@ Updated 2 December 2026.
 
 - Docker completion: Compose images built; initial container regressions 9/9 and compound prediction/SHAP passed. Fixed missing Linux RDKit SVG dependency (libexpat/font libraries), added build-time import check. Restarting for final HTTP smoke test; host artifacts and secrets preserved.
 - Docker final verification passed: both services healthy at localhost:8080; 9/9 Linux regressions, SPA/proxy/live compound + SHAP + SVG + whole-food smoke checks, 1440/390 rendered inputs/results without browser errors or overflow. Canonical hashes unchanged; no embedded secrets/experiments. Docker setup ready for local use; public TLS/access controls remain deployment-specific.
+- README refreshed with five current Docker UI captures (landing, desktop/mobile inputs, method, live prediction), updated screenshot provenance and Docker quick start. Old screenshot deletions remain separate.

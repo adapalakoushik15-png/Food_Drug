@@ -6,15 +6,15 @@ Food_DrugAI is a research workstation for exploring how a drug and a food consti
 
 ![Release configuration: 28 features](https://img.shields.io/badge/release_model-28_features-blue) ![Use: research and education](https://img.shields.io/badge/use-research_and_education-teal)
 
-![Desktop workstation with analysis inputs and example pairs](docs/screenshots/workstation-1440.png)
+![Desktop workstation with analysis inputs and example pairs](docs/images/workstation-desktop.png)
 
-[Mobile workstation](docs/screenshots/workstation-390.png) · [Method and evaluation view](docs/screenshots/method.png)
+[Landing page](docs/images/landing.png) · [Mobile workstation](docs/images/workstation-mobile.png) · [Method and evaluation view](docs/images/method.png)
 
-![Pair result showing Simvastatin and Quercetin, class probabilities and the workstation interpretation](docs/screenshots/pair-result.png)
+![Pair result showing Simvastatin and Quercetin, class probabilities and the workstation interpretation](docs/images/prediction-result.png)
 
 ## Contents
 
-[Key features](#key-features) / [Setup](#run-the-workstation-on-windows) / [Architecture](#system-architecture) / [Pipeline](#molecular-prediction-pipeline) / [Model and data](#model-and-data) / [API](#api-and-external-services) / [Evaluation](#evaluation-and-demonstration) / [Limitations](#limitations) / [Sources](#dataset-sources-and-research) / [Licensing](#dataset-and-model-licensing) / [Future scope](#future-scope) / [Credits](#author-and-project-credits)
+[Key features](#key-features) / [Docker setup](#docker) / [Windows setup](#run-the-workstation-on-windows) / [Architecture](#system-architecture) / [Pipeline](#molecular-prediction-pipeline) / [Model and data](#model-and-data) / [API](#api-and-external-services) / [Evaluation](#evaluation-and-demonstration) / [Limitations](#limitations) / [Sources](#dataset-sources-and-research) / [Licensing](#dataset-and-model-licensing) / [Future scope](#future-scope) / [Credits](#author-and-project-credits)
 
 ## Key features
 
@@ -23,9 +23,7 @@ Food_DrugAI is a research workstation for exploring how a drug and a food consti
 - **Screen a whole food.** Select a constituent count, inspect individual predictions and see how the app arrived at its aggregate.
 - **Share a result.** Export JSON, copy a report or print the workstation view.
 
-![Whole-food result showing ten grapefruit constituents evaluated against simvastatin](docs/screenshots/whole-food.png)
-
-*Screenshots come from earlier workstation QA runs. Displayed scores and interpretations are model outputs.*
+*Screenshots captured from the Docker deployment on 3 December 2026. The results view shows a live Simvastatin × Quercetin analysis, actual molecular depictions, model class probabilities, and the separately labeled heuristic risk index. These are research outputs, not clinical conclusions.*
 
 ## Run the workstation on Windows
 
@@ -191,4 +189,12 @@ Evaluate new medicines on an independent external dataset, estimate probability 
 
 ## Docker
 
-See [Docker deployment](docs/docker.md) for the local Compose setup, runtime environment configuration, and smoke tests.
+Start the verified local deployment from the repository root:
+
+```powershell
+docker compose up --build -d --wait --wait-timeout 600
+```
+
+Open [localhost:8080](http://localhost:8080). First startup builds the food-feature cache and may take several minutes. Both services have health checks; the backend is available through the frontend’s `/api` proxy. The optional `backend/.env` is injected at runtime and excluded from images.
+
+See [Docker deployment](docs/docker.md) for configuration, verification commands, and public-hosting considerations.
