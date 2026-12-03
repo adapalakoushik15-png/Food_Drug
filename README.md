@@ -188,3 +188,7 @@ Evaluate new medicines on an independent external dataset, estimate probability 
 ## Author and project credits
 
 **Koushik Adapala** is credited in the release history. The workstation builds on the ArcDFI authors' data, the FooDB and PubChem teams' compound resources, and the open-source chemistry and machine-learning projects listed above. The original authors of the archived research are credited through their publication and companion repository.
+
+## Docker
+
+See [Docker deployment](docs/docker.md) for the local Compose setup, runtime environment configuration, and smoke tests.
