@@ -10,7 +10,7 @@
 
 ## Docker readiness
 
-Not deployment-ready. Docker CLI is installed but the Docker Desktop Linux engine is unavailable. This repository has no Dockerfile, Compose file, or dockerignore. Backend dependencies are mostly unpinned. Deployment needs a reproducible runtime compatible with the saved model artifacts, explicit artifact/data packaging, runtime secret injection, FRONTEND_ORIGINS configuration, a build-time VITE_API_BASE, and SPA route fallback for /check and the other pages. No image build or container smoke test was possible. Local experiments and alternate model artifacts are deliberately excluded from the publication.
+Docker packaging added with a canonical-only backend, pinned Python dependencies, Nginx same-origin API proxy, SPA fallback, optional runtime environment injection, and restricted image build contexts. Initial Linux smoke testing caught a missing RDKit drawing library; the image now installs the required font/XML libraries and checks the drawing import at build time. Final verification passed: both containers healthy, 9/9 backend regressions in Linux, SPA routes and proxy, live compound probabilities/SHAP, molecular SVG, and whole-food prediction (5 compounds). Docker-served input and result screenshots at 1440px/390px showed no overflow or browser errors. Canonical artifact hashes matched the host; backend runs non-root and contains no .env or experiment directory. Public hosting still requires TLS and deployment-specific access controls. See `docs/docker.md`.
 
 ## Publication safety
 
