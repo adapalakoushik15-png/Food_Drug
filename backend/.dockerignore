@@ -14,3 +14,6 @@
 !whole_foods_curated.csv
 !curated_test_set.csv
 !held_out_drug_results.json
+
+!food_cache.py
+!test_food_cache.py

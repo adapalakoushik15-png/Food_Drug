@@ -25,6 +25,7 @@ paper_archive/extracted_train/
 # Generated / rebuildable artifacts
 backend/backup_pre_retrain/
 backend/food_moe_cache.pkl
+backend/food_moe_cache.sqlite
 backend/pubchem_cache.json
 
 # OS / editor

@@ -5,8 +5,8 @@ services:
     branch: codex/workstation-release
     dockerfilePath: ./Dockerfile.render
     dockerContext: .
-    # Paid plan: deployment requires owner approval. 512 MB failed startup locally.
-    plan: standard
+    # Indexed descriptor cache verified locally with a 512 MB memory limit.
+    plan: free
     healthCheckPath: /api/health
     envVars:
       - key: MODEL_VARIANT

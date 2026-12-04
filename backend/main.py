@@ -24,6 +24,7 @@ from rdkit.Chem import AllChem, rdMolDescriptors
 
 from biomed_features import FEATURE_18, FP_BITS, compute_moe, pair_features, pairwise_from_cached, morgan_fp
 from food_sources import found_in
+from food_cache import FoodDescriptorCache
 
 BASE_DIR = Path(__file__).resolve().parent
 load_dotenv(BASE_DIR / ".env")
@@ -354,7 +355,11 @@ async def lifespan(app):
         food_map = {}
     app.state.food_map = food_map
 
-    if FOOD_MOE_CACHE_PATH.exists():
+    indexed_cache_path = BASE_DIR / "food_moe_cache.sqlite"
+    if indexed_cache_path.exists():
+        cache = FoodDescriptorCache(indexed_cache_path)
+        logger.info("Indexed food MOE cache ready: %d entries", len(cache))
+    elif FOOD_MOE_CACHE_PATH.exists():
         logger.info("Loading food MOE cache from disk...")
         cache = joblib.load(FOOD_MOE_CACHE_PATH)
         logger.info("Food MOE cache loaded: %d entries", len(cache))
@@ -376,7 +381,11 @@ async def lifespan(app):
         "CYP lookups: %d drug substrates, %d food inhibitors",
         len(drug_subs), len(food_inh),
     )
-    yield
+    try:
+        yield
+    finally:
+        if isinstance(cache, FoodDescriptorCache):
+            cache.close()
 
 
 app = FastAPI(title="Food_DrugAI", version="5.0.0", lifespan=lifespan)

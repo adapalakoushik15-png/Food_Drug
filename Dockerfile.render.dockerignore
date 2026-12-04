@@ -29,3 +29,6 @@ frontend/**
 !frontend/vite.config.js
 !frontend/tailwind.config.js
 !frontend/postcss.config.js
+
+!backend/food_cache.py
+!backend/test_food_cache.py
