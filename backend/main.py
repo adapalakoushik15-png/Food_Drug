@@ -22,7 +22,7 @@ from pydantic import BaseModel, Field, StringConstraints
 from rdkit import Chem, DataStructs
 from rdkit.Chem import AllChem, rdMolDescriptors
 
-from backend.biomed_features import FEATURE_18, FP_BITS, compute_moe, pair_features, pairwise_from_cached, morgan_fp
+from biomed_features import FEATURE_18, FP_BITS, compute_moe, pair_features, pairwise_from_cached, morgan_fp
 from food_sources import found_in
 
 BASE_DIR = Path(__file__).resolve().parent
